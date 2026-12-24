@@ -30,6 +30,16 @@ const APELIDOS = {
   881: 'h27',
 };
 
+// Grafias comuns que são diferentes da usada na planilha.
+const GRAFIAS = {
+  tribeca: 'tribecca',
+  beetle: 'beatle',
+  apolo: 'apollo',
+  jimmy: 'jimny',
+  versailes: 'versailles',
+  rei: 'rey',
+};
+
 // Lâmpadas que têm o baixo e o alto dentro do mesmo bulbo.
 const BAIXO_E_ALTO_JUNTOS = new Set(['H4', 'HB1', 'HB5', 'H13', 'H19', 'R2']);
 
@@ -99,7 +109,8 @@ function pontos(r, termo, conhecidas) {
  * modelo, com o modelo mais parecido com a busca primeiro.
  */
 export function buscar(registros, { texto = '', marca = '', ano = null, posicao = '', lampada = '' } = {}) {
-  const termos = texto.split(/\s+/).map(juntar).filter((t) => t && !IGNORADAS.has(t));
+  const termos = texto.replace(/vera\s+cruz/i, 'veracruz').split(/\s+/).map(juntar)
+    .filter((t) => t && !IGNORADAS.has(t)).map((t) => GRAFIAS[t] ?? t);
   const conhecidas = new Set(registros.flatMap((r) => [...r.indice.lampadas]));
   const grupos = new Map();
 
