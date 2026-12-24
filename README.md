@@ -1,36 +1,38 @@
-# Consulta de Compatibilidade de Lampadas Automotivas
+# Consulta Mix
 
-Sistema online para consultar compatibilidade de lampadas automotivas. Dados agregados de multiplas fontes especializadas.
+Site para consultar qual lâmpada vai em cada posição do carro, por modelo e ano.
 
-## Recursos
+## O que dá para buscar
 
-- Busca em tempo real por marca, modelo, ano ou codigo de lampada
-- Filtro por montadora
-- Dados de multiplas fontes (Rayx, Permak, Liderauto)
-- Interface offline, funciona completamente no navegador
-- Site estatico, sem servidor
+- Modelo, ano e lâmpada na mesma linha: `corolla 2010`, `onix h4`.
+- Filtros por montadora, ano, posição e tipo de lâmpada.
+- Nomes comerciais do mesmo encaixe: `9005` encontra HB3, `T10` encontra W5W.
 
-## Estrutura
+O endereço guarda a busca, então dá para salvar ou enviar o link do resultado.
 
-```
-consulta-mix/
-├── public/
-│   ├── index.html                # Interface web
-│   └── data/
-│       └── lampadas_data.json    # Base de dados
-├── package.json
-├── vercel.json                   # Config de deploy
-└── README.md
-```
+## Atualizar os dados
 
-## Deploy
-
-Hospedado no Vercel. Qualquer push para `main` dispara um redeploy automatico.
+Os dados vêm da planilha "Lâmpadas automotivas por veículo", aba "Aplicação por veículo".
+Depois de alterar a planilha:
 
 ```bash
-git push origin main
+pip install openpyxl
+python3 ferramentas/importar_planilha.py "caminho/da/planilha.xlsx"
+npm test
 ```
 
-## Licenca
+O importador corrige só grafia e espaços. Linha azul na planilha aparece como "Validada".
+Da coluna "Observação" só vai para o site o trecho depois de "A CONFERIR".
 
-Dados compilados de fontes publicas. Uso livre.
+## Pastas
+
+- `public/`: o site (`busca.js` tem as regras de busca, `app.js` a tela)
+- `public/data/aplicacoes.json`: base gerada pelo importador, não editar à mão
+- `ferramentas/`: importador da planilha
+- `testes/`: testes da busca (`npm test`)
+- `dados/antigo-rayx-permak.json`: base anterior, fora do site, porque traz
+  farol baixo e farol alto trocados em boa parte dos carros
+
+## Publicação
+
+Hospedado na Vercel. O que entra na `main` vai para o ar.
