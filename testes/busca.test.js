@@ -59,3 +59,8 @@ test('"new" e "novo" antes do nome não eliminam o modelo', () => {
   assert.equal(buscar(dados, { texto: 'new civic' })[0].modelo, 'Civic');
   assert.ok(buscar(dados, { texto: 'novo uno' })[0].modelo.includes('Uno'));
 });
+
+test('grafias comuns encontram o nome usado na planilha', () => {
+  const casos = { tribeca: 'Tribecca', 'new beetle': 'New Beatle', apolo: 'Apollo', 'del rei': 'Del Rey', 'vera cruz': 'Veracruz', jimmy: 'Jimny', versailes: 'Versailles/ Royale' };
+  for (const [busca, modelo] of Object.entries(casos)) assert.equal(buscar(dados, { texto: busca })[0]?.modelo, modelo);
+});
